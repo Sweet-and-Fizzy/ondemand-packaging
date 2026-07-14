@@ -84,6 +84,33 @@ module OodPackaging::Utils
     'nodejs'
   end
 
+  def syft_version
+    '1.46.0'
+  end
+
+  def cyclonedx_cli_version
+    '0.32.0'
+  end
+
+  # sha256 checksums for the cyclonedx-cli v0.32.0 GitHub release binaries,
+  # confirmed against the GitHub Releases API asset digests and by
+  # independently downloading + hashing each binary locally (2026-07-14).
+  # Keep this in lockstep with cyclonedx_cli_version above.
+  def cyclonedx_cli_sha256
+    {
+      'x64'   => '454879e6a4a405c8a13bff49b8982adcb0596f3019b26b0811c66e4d7f0783e1',
+      'arm64' => 'abf0b7c5648a5b127791d691cad41f004aceea27c75bb42c9572fdc9694770cf'
+    }
+  end
+
+  def cyclonedx_ruby_gem_version
+    '1.1.0'
+  end
+
+  def cyclonedx_npm_package_version
+    '6.0.0'
+  end
+
   def ctr_scripts_dir
     '/ondemand-packaging'
   end
