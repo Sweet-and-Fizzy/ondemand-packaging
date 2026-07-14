@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bom xmlns="http://cyclonedx.org/schema/bom/1.1" version="1" serialNumber="urn:uuid:59820c9c-c221-4a68-9fc9-085e96ce0e77">
+  <components>
+    <component type="library">
+      <name>bcrypt</name>
+      <version>3.1.22</version>
+      <description>OpenBSD's bcrypt() password hashing algorithm.</description>
+      <hashes>
+        <hash alg="SHA-256">c4e3d8aced30c2ba48e05549ae1f30abe3c1cf66fb0e2bcbe195550c587a316d</hash>
+      </hashes>
+      <licenses>
+        <license>
+          <id>MIT</id>
+        </license>
+      </licenses>
+      <purl>pkg:gem/bcrypt@3.1.22</purl>
+    </component>
+    <component type="library">
+      <name>climate_control</name>
+      <version>0.2.0</version>
+      <description>Modify your ENV easily with ClimateControl</description>
+      <hashes>
+        <hash alg="SHA-256">51f6a7f6a3e7b94f400592c298b32b91467400ec4580065ccc26efa522d82160</hash>
+      </hashes>
+      <licenses>
+        <license>
+          <id>MIT</id>
+        </license>
+      </licenses>
+      <purl>pkg:gem/climate_control@0.2.0</purl>
+    </component>
+    <component type="library">
+      <name>diff-lcs</name>
+      <version>1.3</version>
+      <description>Diff::LCS computes the difference between two Enumerable sequences using the McIlroy-Hunt longest common subsequence (LCS) algorithm</description>
+      <hashes>
+        <hash alg="SHA-256">ea7bf591567e391ef262a7c29edaf87c6205204afb5bb39dfa8f08f2e51282a3</hash>
+      </hashes>
+      <licenses>
+        <license>
+          <id>MIT</id>
+        </license>
+      </licenses>
+      <purl>pkg:gem/diff-lcs@1.3</purl>
+    </component>
+    <component type="library">
+      <name>dotenv</name>
+      <version>2.7.5</version>
+      <description>Loads environment variables from `.env`.</description>
+      <hashes>
+        <hash alg="SHA-256">c5465769f188f96a62a6cc1f801f440af077b06b788a14f66760a5178569139e</hash>
+      </hashes>
+      <licenses>
+        <license>
+          <id>MIT</id>
+        </license>
+      </licenses>
+      <purl>pkg:gem/dotenv@2.7.5</purl>
+    </component>
+    <component type="library">
+      <name>rake</name>
+      <version>13.0.0</version>
+      <description>Rake is a Make-like program implemented in Ruby</description>
+      <hashes>
+        <hash alg="SHA-256">06195347674818f4979ba22561a24b9d07f692758e4aabe5bcb12da55e058816</hash>
+      </hashes>
+      <licenses>
+        <license>
+          <id>MIT</id>
+        </license>
+      </licenses>
+      <purl>pkg:gem/rake@13.0.0</purl>
+    </component>
+    <component type="library">
+      <name>rspec</name>
+      <version>3.9.0</version>
+      <description>rspec-3.9.0</description>
+      <hashes>
+        <hash alg="SHA-256">90a037a7cc02365d7c112201881839aafbc875a88094423bc8cba778c98bfac3</hash>
+      </hashes>
+      <licenses>
+        <license>
+          <id>MIT</id>
+        </license>
+      </licenses>
+      <purl>pkg:gem/rspec@3.9.0</purl>
+    </component>
+    <component type="library">
+      <name>rspec-core</name>
+      <version>3.9.0</version>
+      <description>rspec-core-3.9.0</description>
+      <hashes>
+        <hash alg="SHA-256">f8ea89e3c1945d9d2cf1375f4211c3b1c2f8f92d73a2bbcfec405a2f1655f73e</hash>
+      </hashes>
+      <licenses>
+        <license>
+          <id>MIT</id>
+        </license>
+      </licenses>
+      <purl>pkg:gem/rspec-core@3.9.0</purl>
+    </component>
+    <component type="library">
+      <name>rspec-expectations</name>
+      <version>3.9.0</version>
+      <description>rspec-expectations-3.9.0</description>
+      <hashes>
+        <hash alg="SHA-256">c0a99b3e91ab889f5029c4932d6c5e709e8cc6390792cb1af7cfa896c67258be</hash>
+      </hashes>
+      <licenses>
+        <license>
+          <id>MIT</id>
+        </license>
+      </licenses>
+      <purl>pkg:gem/rspec-expectations@3.9.0</purl>
+    </component>
+    <component type="library">
+      <name>rspec-mocks</name>
+      <version>3.9.0</version>
+      <description>rspec-mocks-3.9.0</description>
+      <hashes>
+        <hash alg="SHA-256">4e76c19071bfeb1125b732472eb7bd6913a24bbca3da35e8169368d8b3452e61</hash>
+      </hashes>
+      <licenses>
+        <license>
+          <id>MIT</id>
+        </license>
+      </licenses>
+      <purl>pkg:gem/rspec-mocks@3.9.0</purl>
+    </component>
+    <component type="library">
+      <name>rspec-support</name>
+      <version>3.9.0</version>
+      <description>rspec-support-3.9.0</description>
+      <hashes>
+        <hash alg="SHA-256">bd82cd00ae73044bb58d539b36614c602b0ea8308cf0db4cf65ee169000408a0</hash>
+      </hashes>
+      <licenses>
+        <license>
+          <id>MIT</id>
+        </license>
+      </licenses>
+      <purl>pkg:gem/rspec-support@3.9.0</purl>
+    </component>
+  </components>
+</bom>

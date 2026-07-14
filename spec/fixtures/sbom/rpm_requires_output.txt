@@ -1,0 +1,34 @@
+/bin/sh
+/bin/sh
+/bin/sh
+/bin/sh
+cronie
+curl
+diffutils
+file
+git
+libxml2
+libxslt
+lsof
+lua-posix
+make
+ondemand-apache = 4.2.0-1.el9
+ondemand-gems-4.2.1-1
+ondemand-nginx = 1.28.0-1.p6.1.2.ood4.2.0.el9
+ondemand-nodejs = 4.2.0-1.el9
+ondemand-passenger = 6.1.2-1.ood4.2.0.el9
+ondemand-ruby = 4.2.0-1.el9
+ondemand-runtime = 4.2.0-1.el9
+python3
+rclone
+rpmlib(CompressedFileNames) <= 3.0.4-1
+rpmlib(FileDigests) <= 4.6.0-1
+rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+rpmlib(PayloadIsZstd) <= 5.4.18-1
+rsync
+sudo
+systemd
+systemd
+systemd
+wget
+zlib
