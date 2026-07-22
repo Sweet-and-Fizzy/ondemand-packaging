@@ -19,7 +19,7 @@ RUN dnf config-manager --set-enabled crb && dnf clean all && rm -rf /var/cache/d
 RUN dnf module enable -y ruby:<%= ruby_version %> nodejs:<%= nodejs_version %> && dnf clean all && rm -rf /var/cache/dnf/*
 <% end -%>
 RUN dnf install -y --allowerasing systemd sudo which wget \
-    <%= ruby_package %> <%= nodejs_package %> ruby-devel libicu \
+    <%= ruby_package %> <%= nodejs_package %> npm ruby-devel libicu \
     gcc-c++ gcc make patch shadow-utils gnupg2 \
     rpm-build rpmdevtools rpm-sign <%= dist =~ /^el/ ? 'scl-utils-build' : '' %> && \
     dnf clean all && rm -rf /var/cache/dnf/*
