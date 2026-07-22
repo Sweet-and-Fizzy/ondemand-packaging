@@ -342,6 +342,52 @@ These questions should be resolved and documented alongside the SBOM feature
 so that the SBOM serves as the foundation for a complete vulnerability
 management story, not just an inventory.
 
+## Signing key trust model
+
+The SBOM's integrity guarantee reduces to the integrity of the GPG signing key
+and the environment that holds it. What the code enforces, and what it must
+assume about the environment, are worth stating separately.
+
+**What the code enforces.** Both ends of the pipeline are pinned to a key
+fingerprint and fail closed without one:
+
+- *Producer* (`Sbom#assert_signing_key!`): before signing, the loaded key's
+  fingerprint must match `OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT`. If no
+  fingerprint is pinned, signing is refused unless
+  `OOD_PACKAGING_ALLOW_UNPINNED_KEY=1` is explicitly set (a local-test escape
+  hatch), so a production job that forgets to pin cannot silently sign with a
+  stray key.
+- *Consumer* (`SbomVerifier` / `bin/verify-sbom`): a signature that is
+  cryptographically valid is still rejected unless the signer matches the
+  pinned fingerprint (`OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT` or
+  `--fingerprint`). Unpinned verification fails closed; `--allow-unpinned` is
+  the explicit local-test escape hatch. Without pinning, "valid" would only
+  mean "signed by some key in the consumer's keyring", which any key the
+  consumer has ever imported could satisfy.
+
+**What the code assumes about the environment.** The pin is only as trustworthy
+as whoever can set it, and the signature only as trustworthy as whoever can
+reach the private key. These are operational expectations for the production
+build system, not descriptions of its current setup (that is OSC release
+infrastructure, to be confirmed with its owners during handoff):
+
+- The signing private key and passphrase are present only on the release build
+  host(s), mounted into build containers read-only (as the existing RPM signing
+  step already does), and never in the repository or CI variables readable by
+  non-release jobs.
+- `OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT` is set by release pipeline
+  configuration controlled by release/infrastructure owners, not by anything a
+  code contributor can change in a merge request. Changing the pin should
+  require the same privilege as replacing the signing key itself.
+- Access to the build host and to the CI configuration that sets these
+  variables is limited and auditable. Logging `gpg` invocations on the build
+  host to a central log/SIEM is a recommended (not required) detective control:
+  the signature proves *a* holder of the key signed, and the log is what ties
+  that to an authorized release run.
+- Key lifetime, rotation, and revocation follow whatever policy governs the
+  existing RPM signing key — the SBOM deliberately reuses that key and
+  inherits its policy rather than introducing a second trust root.
+
 ## What is verified vs. still to prove
 
 **Verified against real OOD packages this session:**
