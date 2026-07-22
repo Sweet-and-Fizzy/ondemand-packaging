@@ -365,11 +365,32 @@ fingerprint and fail closed without one:
   mean "signed by some key in the consumer's keyring", which any key the
   consumer has ever imported could satisfy.
 
+**What the committed GitLab CI configuration shows.** The production
+`.gitlab-ci.yml` (in this repo and in `OSC/ondemand`) points
+`OOD_PACKAGING_GPG_PRIVATE_KEY`/`OOD_PACKAGING_GPG_PASSPHRASE` at
+`/systems/osc_certs/gpg/ondemand/` — paths on the GitLab **runner host
+filesystem**, mounted read-only into build containers. So the key is
+pre-provisioned on OSC-managed runner infrastructure, not stored as a CI
+variable. One consequence for the fingerprint pin: if
+`OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT` is added to the committed YAML,
+anyone who can merge can change it — but changing the pin without also having
+runner-host access to swap the key file yields a *failed* build, not a
+mis-signed one, because the guard compares the pin against the key actually
+loaded. Setting the pin as a protected GitLab CI variable instead would keep
+it out of merge-request reach entirely; either placement fails closed.
+
+The same CI config shows the publish path the SBOM would ride: a deploy job
+runs `release.py` with an SSH key from
+`/systems/osc_certs/ssh/ondemand-packaging/` (same runner-host cert tree as the
+GPG key) and uploads to the OSC repo server, into a staging channel first and
+then promoted to `main`. The SBOM publishes alongside the rpms through that
+existing step — no new distribution mechanism, and the staging→main promotion
+gives a natural hold point if an SBOM needs correction before it goes public.
+
 **What the code assumes about the environment.** The pin is only as trustworthy
 as whoever can set it, and the signature only as trustworthy as whoever can
-reach the private key. These are operational expectations for the production
-build system, not descriptions of its current setup (that is OSC release
-infrastructure, to be confirmed with its owners during handoff):
+reach the private key. Beyond what the YAML shows, these are operational
+expectations to confirm with the infrastructure owners during handoff:
 
 - The signing private key and passphrase are present only on the release build
   host(s), mounted into build containers read-only (as the existing RPM signing
