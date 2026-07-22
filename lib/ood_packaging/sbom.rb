@@ -514,10 +514,22 @@ class OodPackaging::Sbom
       return
     end
 
-    return if fingerprint == expected
+    # Compare normalized: `gpg --fingerprint` DISPLAYS the fingerprint space-grouped
+    # and operators paste it that way, while the colon-format fpr field we resolve is
+    # bare uppercase hex. Without this, a correctly-pinned key whose env value has
+    # spaces (or lowercase) is rejected and signing fails -- and the consumer-side
+    # verifier already normalizes identically, so an un-normalized producer would
+    # refuse to sign a key the verifier would happily accept.
+    return if normalize_fingerprint(fingerprint) == normalize_fingerprint(expected)
 
     raise "SBOM signing key mismatch: expected fingerprint #{expected}, " \
           "loaded key #{gpg_name} is #{fingerprint || 'unresolved'}"
+  end
+
+  # Bare uppercase hex, no spaces -- the canonical form for comparing a pasted
+  # `gpg --fingerprint` value against the colon-format fpr field.
+  def normalize_fingerprint(value)
+    value.to_s.delete(' ').upcase
   end
 
   def signing_key_fingerprint(gpg_name)

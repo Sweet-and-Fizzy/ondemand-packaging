@@ -473,6 +473,26 @@ describe OodPackaging::Sbom do
     ensure
       ENV.delete('OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT')
     end
+
+    context 'with fingerprint normalization (matching the consumer-side verifier)' do
+      # Real fpr field is bare uppercase hex; operators paste the space-grouped,
+      # sometimes lowercase form that `gpg --fingerprint` prints.
+      before { allow(sbom).to receive(:signing_key_fingerprint).and_return('AAAA1111BBBB2222CCCC3333DDDD4444EEEE5555') }
+
+      it 'accepts a pinned value with the spaces gpg --fingerprint displays' do
+        ENV['OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT'] = 'AAAA 1111 BBBB 2222 CCCC 3333 DDDD 4444 EEEE 5555'
+        expect { sbom.assert_signing_key! }.not_to raise_error
+      ensure
+        ENV.delete('OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT')
+      end
+
+      it 'accepts a pinned value in lowercase' do
+        ENV['OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT'] = 'aaaa1111bbbb2222cccc3333dddd4444eeee5555'
+        expect { sbom.assert_signing_key! }.not_to raise_error
+      ensure
+        ENV.delete('OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT')
+      end
+    end
   end
 
   describe 'sbom_filename' do
