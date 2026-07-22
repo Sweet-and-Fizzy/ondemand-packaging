@@ -45,8 +45,16 @@ describe OodPackaging::SbomVerifier do
   end
 
   def sibling_component(name)
-    { 'type' => 'application', 'name' => name,
+    { 'type' => 'application', 'name' => name, 'purl' => "pkg:rpm/#{name}@1.0",
       'hashes' => [{ 'alg' => 'SHA-256', 'content' => sha(rpm_files[name]) }] }
+  end
+
+  # An app dependency (gem/npm) also lives in components[] and carries a
+  # SHA-256, but it is a library purl, not a shipped rpm -- the verifier must
+  # NOT try to resolve it to an on-disk rpm.
+  def gem_component(name, version)
+    { 'type' => 'library', 'name' => name, 'purl' => "pkg:gem/#{name}@#{version}",
+      'hashes' => [{ 'alg' => 'SHA-256', 'content' => 'deadbeef' }] }
   end
 
   before do
@@ -63,6 +71,17 @@ describe OodPackaging::SbomVerifier do
     expect(verifier.results.map { |c| c[:name] })
       .to contain_exactly('ondemand', 'ondemand-nginx', 'ondemand-ruby')
     expect(verifier.results).to all(include(ok: true))
+  end
+
+  it 'verifies the rpm siblings and ignores app gem/npm library components ' \
+     '(which carry hashes but are not shipped rpms)' do
+    # This mirrors what the real generator emits: rpm siblings AND gem deps.
+    write_document([sibling_component('ondemand-nginx'), sibling_component('ondemand-ruby'),
+                    gem_component('rake', '13.0.6'), gem_component('json', '2.7.1')])
+    expect(verifier.verify!).to be(true)
+    # Only the three rpms are hash-checked; the gems are not resolved to disk.
+    expect(verifier.results.map { |c| c[:name] })
+      .to contain_exactly('ondemand', 'ondemand-nginx', 'ondemand-ruby')
   end
 
   it 'fails when a SIBLING rpm has been swapped for different bytes ' \

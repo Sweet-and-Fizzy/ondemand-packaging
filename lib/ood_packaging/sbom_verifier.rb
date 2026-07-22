@@ -176,13 +176,32 @@ class OodPackaging::SbomVerifier
     [{ name: subject['name'], expected: sha, rpm: rpm_for(subject['name']) }]
   end
 
+  # Only the sibling RPM components are on-disk artifacts to hash-verify. The
+  # merged document ALSO carries the app's gem/npm dependencies as components
+  # (each with its own SHA-256), and those are library purls (pkg:gem, pkg:npm),
+  # not shipped RPMs -- trying to resolve them to an rpm on disk finds nothing
+  # and would fail every verification. Gate on the CycloneDX purl: an RPM
+  # component is pkg:rpm/*.
   def sibling_hash_targets(doc)
     (doc['components'] || []).filter_map do |component|
+      next unless rpm_component?(component)
+
       sha = sha256_from(component['hashes'])
       next unless sha
 
       { name: component['name'], expected: sha, rpm: rpm_for(component['name']) }
     end
+  end
+
+  # An RPM artifact carries a pkg:rpm purl. Fall back to the ondemand-* naming
+  # convention when a producer emitted no purl, so a hash-bearing sibling is
+  # never silently skipped.
+  def rpm_component?(component)
+    purl = component['purl'].to_s
+    return true if purl.start_with?('pkg:rpm/')
+    return false unless purl.empty?
+
+    component['name'].to_s.start_with?('ondemand-')
   end
 
   # The bespoke ood:artifact:sha256 property is the subject hash for consumers on
