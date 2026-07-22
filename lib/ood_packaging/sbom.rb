@@ -481,16 +481,13 @@ class OodPackaging::Sbom
 
   def sign!(path)
     assert_signing_key!
-    # $GPG_NAME is a multi-word key identity in production (e.g. "OnDemand
-    # Release Signing Key" -- see package.rb/gpg_name), so it must be shell
-    # quoted; interpolating it bare splits it into multiple argv tokens and
-    # gpg fails with "no command supplied".
-    cmd = [
-      'gpg --batch --yes --passphrase-file', gpg_passphrase,
-      '--local-user', "'#{ENV.fetch('GPG_NAME', nil)}'",
-      '--detach-sign --armor --output', "#{path}.asc", path
-    ]
-    sh cmd.join(' ')
+    # Multi-arg sh execs gpg directly (no shell), so $GPG_NAME -- a multi-word
+    # key identity in production (e.g. "OnDemand Release Signing Key", see
+    # package.rb/gpg_name) -- arrives as one argv token without any quoting,
+    # and no value can be shell-interpreted.
+    sh 'gpg', '--batch', '--yes', '--passphrase-file', gpg_passphrase,
+       '--local-user', ENV.fetch('GPG_NAME', ''),
+       '--detach-sign', '--armor', '--output', "#{path}.asc", path
   end
 
   # Nothing in the build model distinguishes the real release key from a local

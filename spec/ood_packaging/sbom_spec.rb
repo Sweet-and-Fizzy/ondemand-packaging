@@ -417,24 +417,23 @@ describe OodPackaging::Sbom do
     end
 
     it 'gpg signs the sbom producing a detached .asc, reusing the RPM signing key/passphrase/$GPG_NAME' do
-      expected_cmd = [
-        'gpg --batch --yes --passphrase-file /ondemand-packaging/.gpgpass',
-        "--local-user '#{ENV.fetch('GPG_NAME', nil)}'",
-        "--detach-sign --armor --output #{sbom_path}.asc #{sbom_path}"
-      ].join(' ')
-      expect(sbom).to receive(:sh).with(expected_cmd)
+      expect(sbom).to receive(:sh).with(
+        'gpg', '--batch', '--yes', '--passphrase-file', '/ondemand-packaging/.gpgpass',
+        '--local-user', ENV.fetch('GPG_NAME', ''),
+        '--detach-sign', '--armor', '--output', "#{sbom_path}.asc", sbom_path
+      )
       sbom.sign!(sbom_path)
     end
 
     context 'when $GPG_NAME is a multi-word key identity (the real production value)' do
-      it 'quotes --local-user so gpg receives it as a single argument' do
-        ENV['GPG_NAME'] = 'OnDemand Release Signing Key'
-        expected_cmd = [
-          'gpg --batch --yes --passphrase-file /ondemand-packaging/.gpgpass',
-          "--local-user 'OnDemand Release Signing Key'",
-          "--detach-sign --armor --output #{sbom_path}.asc #{sbom_path}"
-        ].join(' ')
-        expect(sbom).to receive(:sh).with(expected_cmd)
+      it 'passes it as ONE argv token via shell-free multi-arg sh -- no quoting, ' \
+         'no shell interpretation, even with embedded quote characters' do
+        ENV['GPG_NAME'] = "OnDemand 'Release' Signing Key"
+        expect(sbom).to receive(:sh).with(
+          'gpg', '--batch', '--yes', '--passphrase-file', '/ondemand-packaging/.gpgpass',
+          '--local-user', "OnDemand 'Release' Signing Key",
+          '--detach-sign', '--armor', '--output', "#{sbom_path}.asc", sbom_path
+        )
         sbom.sign!(sbom_path)
       end
     end

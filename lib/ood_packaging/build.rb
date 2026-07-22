@@ -381,7 +381,7 @@ class OodPackaging::Build
 
   def rpm_signature_ok?(rpm)
     puts "\tTest GPG signing #{rpm}".blue
-    output = `rpm -K #{rpm} 2>&1`
+    output = `rpm -K #{Shellwords.escape(rpm)} 2>&1`
     exit_code = $CHILD_STATUS.exitstatus
     puts output if debug?
     ok = true
