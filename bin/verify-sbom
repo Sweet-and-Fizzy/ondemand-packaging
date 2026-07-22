@@ -10,9 +10,11 @@
 #
 #   verify-sbom ondemand-4.2.1-1.el9.x86_64.cdx.json [--rpm-dir DIR] [--fingerprint FPR]
 #
-# The signing key must already be imported in the caller's gpg keyring. Pin the
-# expected signer via --fingerprint or OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT so
-# any key in the keyring cannot pass verification.
+# The signing key must already be imported in the caller's gpg keyring. The
+# expected signer MUST be pinned via --fingerprint or
+# OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT -- unpinned verification fails closed
+# (any key in the keyring could otherwise pass). --allow-unpinned is the
+# explicit escape hatch for local/test use.
 
 require 'optparse'
 libdir = File.expand_path(File.join(__dir__, '../lib'))
@@ -28,6 +30,10 @@ parser = OptionParser.new do |opts|
   opts.on('--fingerprint=FPR', String, 'Expected signer key fingerprint to pin against') do |v|
     options[:fingerprint] = v unless v.to_s.strip.empty?
   end
+  opts.on('--allow-unpinned', 'Accept a valid signature without checking the signer ' \
+                              'against a pinned fingerprint (local/test use only)') do
+    options[:allow_unpinned] = true
+  end
 end
 parser.parse!
 
@@ -38,7 +44,8 @@ if sbom_path.nil?
 end
 
 verifier = OodPackaging::SbomVerifier.new(
-  sbom_path: sbom_path, rpm_dir: options[:rpm_dir], expected_fingerprint: options[:fingerprint]
+  sbom_path: sbom_path, rpm_dir: options[:rpm_dir], expected_fingerprint: options[:fingerprint],
+  allow_unpinned: options.fetch(:allow_unpinned, false)
 )
 
 # verify! is the single source of truth for the pass/fail decision; the bin only

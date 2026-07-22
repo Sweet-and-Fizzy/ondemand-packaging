@@ -7,8 +7,9 @@ require 'shellwords'
 require 'English'
 
 # Consumer-side verification of a signed SBOM. Fails closed: the detached GPG
-# signature is checked FIRST and, if it does not verify (or the signer's key does
-# not match a pinned fingerprint), the document is never parsed or trusted -- the
+# signature is checked FIRST and, if it does not verify, the signer's key does
+# not match a pinned fingerprint, or no fingerprint is pinned at all (absent an
+# explicit allow_unpinned), the document is never parsed or trusted -- the
 # hashes inside an unsigned document are attacker-controlled. Once the signature
 # is trusted, coverage is driven from the rpms actually on disk (not just the
 # entries the document chose to list), so an unlisted or removed-then-swapped
@@ -18,13 +19,14 @@ class OodPackaging::SbomVerifier
   # ondemand-* siblings. A src rpm is not a shipped binary artifact.
   COVERED_RPM_GLOB = 'ondemand*.rpm'
 
-  attr_reader :sbom_path, :rpm_dir, :expected_fingerprint, :results, :errors
+  attr_reader :sbom_path, :rpm_dir, :expected_fingerprint, :allow_unpinned, :results, :errors
 
-  def initialize(sbom_path:, rpm_dir: nil, expected_fingerprint: nil)
+  def initialize(sbom_path:, rpm_dir: nil, expected_fingerprint: nil, allow_unpinned: false)
     @sbom_path = sbom_path
     @rpm_dir = rpm_dir || File.dirname(sbom_path)
     @expected_fingerprint =
       expected_fingerprint || ENV.fetch('OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT', nil)
+    @allow_unpinned = allow_unpinned
     @results = []
     @errors = []
   end
@@ -58,7 +60,7 @@ class OodPackaging::SbomVerifier
       return false
     end
 
-    status = gpg_verify_status(signature)
+    status, exit_ok = gpg_verify_status(signature)
     return false if status.nil?
 
     fingerprints = validsig_fingerprints(status)
@@ -67,19 +69,28 @@ class OodPackaging::SbomVerifier
       return false
     end
 
+    # A VALIDSIG alone is not enough: with multiple signatures on one file, gpg
+    # can emit a VALIDSIG for a good one AND exit non-zero for a bad one. Require
+    # both -- every signature present must verify.
+    unless exit_ok
+      @errors << 'gpg exited non-zero despite a VALIDSIG (another signature on the file failed to verify)'
+      return false
+    end
+
     signer_fingerprint_ok?(fingerprints)
   end
 
   private
 
-  # Run gpg with a machine-readable status stream. Returns the status text, or
-  # nil (recording the error) if gpg cannot be run at all -- fail closed, never
-  # let an Errno bubble up as a crash.
+  # Run gpg with a machine-readable status stream. Returns [status_text,
+  # exit_ok], or [nil, false] (recording the error) if gpg cannot be run at
+  # all -- fail closed, never let an Errno bubble up as a crash.
   def gpg_verify_status(signature)
-    `gpg --status-fd 1 --verify #{Shellwords.escape(signature)} #{Shellwords.escape(sbom_path)} 2>/dev/null`
+    status = `gpg --status-fd 1 --verify #{Shellwords.escape(signature)} #{Shellwords.escape(sbom_path)} 2>/dev/null`
+    [status, $CHILD_STATUS.success?]
   rescue SystemCallError => e
     @errors << "could not run gpg: #{e.message}"
-    nil
+    [nil, false]
   end
 
   # gpg's VALIDSIG status line is:
@@ -99,12 +110,23 @@ class OodPackaging::SbomVerifier
   end
 
   # When a fingerprint is pinned, one of the signature's fingerprints (signing
-  # subkey or primary) must match it; an unpinned consumer is warned (the
-  # signature is real but its signer is not verified against a known OOD key).
+  # subkey or primary) must match it. Unpinned verification FAILS CLOSED unless
+  # allow_unpinned was explicitly requested -- otherwise "the signature is valid"
+  # only means "some key in the consumer's keyring signed this", which any
+  # attacker whose key the consumer has ever imported can satisfy. Symmetric with
+  # the producer-side assert_signing_key! (sbom.rb), which refuses to sign
+  # unpinned without an explicit escape hatch.
   def signer_fingerprint_ok?(fingerprints)
     if expected_fingerprint.nil? || expected_fingerprint.empty?
-      warn 'WARNING: no expected GPG fingerprint pinned; signature is valid but ' \
-           'signer identity is not checked. Set OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT.'
+      unless allow_unpinned
+        @errors << 'no expected GPG fingerprint pinned: the signature is cryptographically valid but ' \
+                   'the signer could be ANY key in the local keyring. Set ' \
+                   'OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT (or --fingerprint), or pass ' \
+                   '--allow-unpinned to accept an unverified signer.'
+        return false
+      end
+      warn 'WARNING: unpinned verification explicitly allowed; signature is valid but ' \
+           'signer identity is not checked against a known OOD key.'
       return true
     end
 

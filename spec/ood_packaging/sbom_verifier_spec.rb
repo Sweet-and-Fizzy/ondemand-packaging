@@ -125,9 +125,9 @@ describe OodPackaging::SbomVerifier do
       described_class.new(sbom_path: sbom_path, expected_fingerprint: primary_fpr)
     end
 
-    def stub_validsig(signing_fpr, primary)
+    def stub_validsig(signing_fpr, primary, exit_ok: true)
       allow(verifier).to receive(:gpg_verify_status).and_return(
-        "[GNUPG:] VALIDSIG #{signing_fpr} 2026-07-14 1760000000 0 4 0 1 8 00 #{primary}\n"
+        ["[GNUPG:] VALIDSIG #{signing_fpr} 2026-07-14 1760000000 0 4 0 1 8 00 #{primary}\n", exit_ok]
       )
       allow(verifier).to receive(:signature_ok?).and_call_original
       allow(File).to receive(:exist?).and_call_original
@@ -150,6 +150,45 @@ describe OodPackaging::SbomVerifier do
       stub_validsig('DEAD1111DEAD2222DEAD3333DEAD4444DEAD5555', 'BEEF1111BEEF2222BEEF3333BEEF4444BEEF5555')
       expect(verifier.signature_ok?).to be(false)
       expect(verifier.errors.join).to match(/do not match pinned/)
+    end
+
+    context 'with no pinned fingerprint' do
+      # Symmetric with the producer (sbom.rb assert_signing_key!): unpinned
+      # verification fails closed unless explicitly allowed, so a consumer who
+      # forgets to pin does not silently accept any key in their keyring.
+      let(:verifier) { described_class.new(sbom_path: sbom_path) }
+
+      around do |example|
+        original = ENV.fetch('OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT', nil)
+        ENV.delete('OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT')
+        example.run
+      ensure
+        ENV['OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT'] = original
+      end
+
+      it 'fails closed even though the signature itself is cryptographically valid' do
+        stub_validsig(subkey_fpr, primary_fpr)
+        expect(verifier.signature_ok?).to be(false)
+        expect(verifier.errors.join).to match(/no expected GPG fingerprint pinned/)
+      end
+
+      it 'passes (with a warning) when unpinned verification is explicitly allowed' do
+        unpinned = described_class.new(sbom_path: sbom_path, allow_unpinned: true)
+        allow(unpinned).to receive(:gpg_verify_status).and_return(
+          ["[GNUPG:] VALIDSIG #{subkey_fpr} 2026-07-14 1760000000 0 4 0 1 8 00 #{primary_fpr}\n", true]
+        )
+        allow(File).to receive(:exist?).and_call_original
+        allow(File).to receive(:exist?).with("#{sbom_path}.asc").and_return(true)
+        expect(unpinned).to receive(:warn).with(/signer identity is not checked/)
+        expect(unpinned.signature_ok?).to be(true)
+      end
+    end
+
+    it 'rejects when gpg exits non-zero even if a VALIDSIG line is present ' \
+       '(e.g. a second, bad signature on the same file)' do
+      stub_validsig(subkey_fpr, primary_fpr, exit_ok: false)
+      expect(verifier.signature_ok?).to be(false)
+      expect(verifier.errors.join).to match(/gpg exited non-zero/)
     end
   end
 end
