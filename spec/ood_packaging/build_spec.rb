@@ -226,4 +226,107 @@ describe OodPackaging::Build do
       build.gpg_sign!
     end
   end
+
+  describe 'sbom!' do
+    it 'generates the SBOM via OodPackaging::Sbom, signing when the build is GPG-signed' do
+      allow(build).to receive(:gpg_sign?).and_return(true)
+      sbom = instance_double(OodPackaging::Sbom)
+      allow(OodPackaging::Sbom).to receive(:new).with(build: build).and_return(sbom)
+      expect(sbom).to receive(:generate!).with(sign: true)
+      build.sbom!
+    end
+
+    context 'when the build is unsigned' do
+      it 'still generates the SBOM, but tells it not to sign' do
+        allow(build).to receive(:gpg_sign?).and_return(false)
+        sbom = instance_double(OodPackaging::Sbom)
+        allow(OodPackaging::Sbom).to receive(:new).with(build: build).and_return(sbom)
+        expect(sbom).to receive(:generate!).with(sign: false)
+        build.sbom!
+      end
+    end
+  end
+
+  describe 'run!' do
+    let(:call_order) { [] }
+
+    before do
+      allow(build).to receive(:fix_env!)
+      allow(build).to receive(:bootstrap_rpm!)
+      allow(build).to receive(:bootstrap_deb!)
+      allow(build).to receive(:install_dependencies!)
+      allow(build).to receive(:rpmbuild!)
+      allow(build).to receive(:debuild!)
+      allow(build).to receive(:copy_output!) { call_order << :copy_output! }
+      allow(build).to receive(:show_output!)
+      allow(build).to receive(:sbom!) { call_order << :sbom! }
+      allow(build).to receive(:gpg_sign!) { call_order << :gpg_sign! }
+      allow(build).to receive(:sanity!)
+      allow(build).to receive(:gpg_sign?).and_return(true)
+    end
+
+    context 'when building an RPM' do
+      it 'signs the RPMs before generating the SBOM so the bound hash covers signed bytes' do
+        build.run!
+        expect(call_order).to eq([:copy_output!, :gpg_sign!, :sbom!])
+      end
+
+      context 'when the build is unsigned' do
+        before do
+          allow(build).to receive(:gpg_sign?).and_return(false)
+        end
+
+        it 'still calls sbom!, but skips gpg_sign!' do
+          build.run!
+          expect(call_order).to eq([:copy_output!, :sbom!])
+        end
+      end
+    end
+
+    context 'when building a DEB' do
+      let(:dist) { 'ubuntu-24.04' }
+      let(:version) { 'v0.0.1' }
+
+      it 'skips sbom!' do
+        expect(build).not_to receive(:sbom!)
+        build.run!
+      end
+    end
+  end
+
+  describe 'sbom_signature_ok? (F3 SBOM signature gate)' do
+    let(:sbom_path) { File.join(tmp, 'ondemand.cdx.json') }
+
+    before do
+      allow(build).to receive_messages(output_dir: tmp, debug?: false)
+      sbom = instance_double(OodPackaging::Sbom, sbom_path: sbom_path)
+      allow(OodPackaging::Sbom).to receive(:new).with(build: build).and_return(sbom)
+    end
+
+    it 'fails when the SBOM signature (.asc) is missing' do
+      File.write(sbom_path, '{}')
+      # no .asc alongside it
+      expect(build.sbom_signature_ok?).to be(false)
+    end
+
+    it 'fails when gpg --verify returns non-zero on the signature' do
+      File.write(sbom_path, '{}')
+      File.write("#{sbom_path}.asc", 'bogus signature')
+      # Delegate to a real failing shell command so the code's own $CHILD_STATUS
+      # reflects a non-zero exit (frozen $CHILD_STATUS can't be stubbed directly).
+      # rubocop:disable RSpec/ReturnFromStub -- the block runs `false` for its exit-status side effect
+      allow(build).to receive(:`).with(/gpg --verify/) { `false` }
+      # rubocop:enable RSpec/ReturnFromStub
+      expect(build.sbom_signature_ok?).to be(false)
+    end
+
+    it 'passes when the signature and document exist and gpg --verify succeeds' do
+      File.write(sbom_path, '{}')
+      File.write("#{sbom_path}.asc", 'good signature')
+      # rubocop:disable RSpec/ReturnFromStub -- the block runs `true` for its exit-status side effect
+      allow(build).to receive(:`).with(/gpg --verify/) { `true` }
+      # rubocop:enable RSpec/ReturnFromStub
+      expect(build.sbom_signature_ok?).to be(true)
+    end
+  end
 end

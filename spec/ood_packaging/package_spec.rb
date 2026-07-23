@@ -68,6 +68,28 @@ describe OodPackaging::Package do
     end
   end
 
+  describe 'container_env' do
+    # The SBOM key-identity guard runs inside the build container but is
+    # configured on the host; without forwarding, its fail-closed check could
+    # never be satisfied on a local run.
+    it 'forwards the SBOM signing pin variables into the container when set' do
+      ENV['OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT'] = 'ABC123'
+      ENV['OOD_PACKAGING_ALLOW_UNPINNED_KEY'] = '1'
+      env = package.send(:container_env)
+      expect(env['OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT']).to eq('ABC123')
+      expect(env['OOD_PACKAGING_ALLOW_UNPINNED_KEY']).to eq('1')
+    ensure
+      ENV.delete('OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT')
+      ENV.delete('OOD_PACKAGING_ALLOW_UNPINNED_KEY')
+    end
+
+    it 'omits the pin variables when unset on the host' do
+      env = package.send(:container_env)
+      expect(env).not_to have_key('OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT')
+      expect(env).not_to have_key('OOD_PACKAGING_ALLOW_UNPINNED_KEY')
+    end
+  end
+
   describe 'tar!' do
     context 'when packaging for EL' do
       before do

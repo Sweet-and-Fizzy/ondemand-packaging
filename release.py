@@ -155,6 +155,7 @@ Usage examples:
             logger.debug("rpm_path=%s srpm_path=%s dist=%s arch=%s", rpm_path, srpm_path, dist, arch)
             rpms = []
             srpms = []
+            sboms = []
             for f in os.listdir(release_dir):
                 p = os.path.join(release_dir, f)
                 if p.endswith('.src.rpm'):
@@ -163,8 +164,17 @@ Usage examples:
                 elif p.endswith('.rpm'):
                     logger.debug("Found RPM: %s", p)
                     rpms.append(p)
+                elif p.endswith('.cdx.json') or p.endswith('.cdx.json.asc'):
+                    # The signed CycloneDX SBOM (and its detached .asc) ships
+                    # alongside the rpm it describes, into the same repo path.
+                    logger.debug("Found SBOM: %s", p)
+                    sboms.append(p)
             rpms_released = release_packages(rpms, host, rpm_path, args.pkey, args.force)
             srpms_released = release_packages(srpms, host, srpm_path, args.pkey, args.force)
+            # SBOMs go to the rpm path (next to the artifact they describe). They
+            # are plain published files, not repo packages, so they do not gate
+            # or trigger the createrepo update below.
+            release_packages(sboms, host, rpm_path, args.pkey, args.force)
             if (rpms_released or srpms_released) and update:
                 update_repo(host, release, dist, arch, release_type, args.pkey)
 

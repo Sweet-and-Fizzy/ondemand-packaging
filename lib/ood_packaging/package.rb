@@ -351,6 +351,12 @@ class OodPackaging::Package
       'DEBUG'         => debug?
     }
     env['GPG_PUBKEY'] = '/gpg.pub' if @config[:gpg_pubkey]
+    # The SBOM signing key-identity guard (sbom.rb assert_signing_key!) runs
+    # INSIDE the build container but is configured on the host; forward its
+    # variables or the fail-closed check can never be satisfied on a local run.
+    ['OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT', 'OOD_PACKAGING_ALLOW_UNPINNED_KEY'].each do |key|
+      env[key] = ENV[key] if ENV[key]
+    end
     env
   end
 end

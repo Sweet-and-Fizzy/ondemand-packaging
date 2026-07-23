@@ -6,6 +6,7 @@ require 'English'
 require 'rake'
 require 'rake/file_utils'
 require 'yaml'
+require 'shellwords'
 
 # Class to handle builds of packages from within buildbox container
 class OodPackaging::Build
@@ -149,6 +150,7 @@ class OodPackaging::Build
     @rpms ||= Dir["#{output_dir}/*.rpm"].grep_v(/.src.rpm$/)
   end
 
+  # rubocop:disable Metrics/PerceivedComplexity
   def run!
     fix_env!
     env_dump! if debug?
@@ -160,8 +162,13 @@ class OodPackaging::Build
     copy_output!
     show_output!
     gpg_sign! if build_box.rpm? && gpg_sign?
+    # SBOM after signing: rpmsign --addsign rewrites each RPM in place, so the
+    # artifact SHA-256 the SBOM binds must be computed over the signed bytes
+    # that actually ship, not the pre-signed ones.
+    sbom! if build_box.rpm?
     sanity!
   end
+  # rubocop:enable Metrics/PerceivedComplexity
 
   def fix_env!
     ENV.delete('GEM_PATH')
@@ -344,6 +351,11 @@ class OodPackaging::Build
     end
   end
 
+  def sbom!
+    puts '== Generate SBOM =='.blue
+    OodPackaging::Sbom.new(build: self).generate!(sign: gpg_sign?)
+  end
+
   def gpg_sign!
     puts '== GPG sign RPMs =='.blue
     rpms.each do |rpm|
@@ -360,21 +372,54 @@ class OodPackaging::Build
     puts '== Sanity tests =='.blue
     failure = false
     if build_box.rpm? && gpg_sign?
-      rpms.each do |rpm|
-        puts "\tTest GPG signing #{rpm}".blue
-        output = `rpm -K #{rpm} 2>&1`
-        exit_code = $CHILD_STATUS.exitstatus
-        puts output if debug?
-        if exit_code != 0
-          puts "\tGPG check failure: exit code #{exit_code}".red
-          failure = true
-        end
-        if output !~ /(pgp|OK)/
-          puts "\tRPM not GPG signed".red
-          failure = true
-        end
-      end
+      # map (not all?) so every rpm is checked and reported, not short-circuited.
+      failure = true if rpms.map { |rpm| rpm_signature_ok?(rpm) }.include?(false)
+      failure = true unless sbom_signature_ok?
     end
     exit 1 if failure
+  end
+
+  def rpm_signature_ok?(rpm)
+    puts "\tTest GPG signing #{rpm}".blue
+    output = `rpm -K #{Shellwords.escape(rpm)} 2>&1`
+    exit_code = $CHILD_STATUS.exitstatus
+    puts output if debug?
+    ok = true
+    if exit_code != 0
+      puts "\tGPG check failure: exit code #{exit_code}".red
+      ok = false
+    end
+    if output !~ /(pgp|OK)/
+      puts "\tRPM not GPG signed".red
+      ok = false
+    end
+    ok
+  end
+
+  # The RPM signatures are checked above via rpm -K; the SBOM ships with the same
+  # trust weight, so its detached signature is verified the same way rather than
+  # trusted to have been produced. A missing or invalid .asc fails the build.
+  #
+  # This is deliberately NOT SbomVerifier: that class is the consumer-side
+  # adversarial check (fingerprint pinning, on-disk coverage of a set we did not
+  # produce). Here we only confirm our own just-completed signing succeeded, so a
+  # plain "does the .asc verify" gate is the right, narrower check -- do not merge
+  # the two.
+  def sbom_signature_ok?
+    sbom = OodPackaging::Sbom.new(build: self).sbom_path
+    signature = "#{sbom}.asc"
+    puts "\tTest SBOM signature #{sbom}".blue
+    unless File.exist?(sbom) && File.exist?(signature)
+      puts "\tSBOM or its signature is missing (#{signature})".red
+      return false
+    end
+
+    output = `gpg --verify #{Shellwords.escape(signature)} #{Shellwords.escape(sbom)} 2>&1`
+    exit_code = $CHILD_STATUS.exitstatus
+    puts output if debug?
+    return true if exit_code.zero?
+
+    puts "\tSBOM signature verification failed: exit code #{exit_code}".red
+    false
   end
 end

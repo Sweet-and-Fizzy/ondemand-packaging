@@ -1,0 +1,974 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:7e535cf9-3d7a-45de-8692-55edfb12e856",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-12T12:53:56Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.46.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "fd54646600e396d3",
+      "type": "file",
+      "name": "/scan"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:gem/abbrev@0.1.2?package-id=23a34da8027556ff",
+      "type": "library",
+      "name": "abbrev",
+      "version": "0.1.2",
+      "cpe": "cpe:2.3:a:ruby-lang:abbrev:0.1.2:*:*:*:*:*:*:*",
+      "purl": "pkg:gem/abbrev@0.1.2",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "ruby-gemfile-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "ruby"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "gem"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ruby_lang:abbrev:0.1.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:abbrev:abbrev:0.1.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ruby:abbrev:0.1.2:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/var/www/ood/apps/sys/dashboard/Gemfile.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:gem/actioncable@7.2.3.1?package-id=e5ac281ae36d5b5f",
+      "type": "library",
+      "name": "actioncable",
+      "version": "7.2.3.1",
+      "cpe": "cpe:2.3:a:actioncable:actioncable:7.2.3.1:*:*:*:*:*:*:*",
+      "purl": "pkg:gem/actioncable@7.2.3.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "ruby-gemfile-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "ruby"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "gem"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ruby-lang:actioncable:7.2.3.1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ruby_lang:actioncable:7.2.3.1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ruby:actioncable:7.2.3.1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/var/www/ood/apps/sys/dashboard/Gemfile.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:gem/actionmailbox@7.2.3.1?package-id=d74d5be93108b13f",
+      "type": "library",
+      "name": "actionmailbox",
+      "version": "7.2.3.1",
+      "cpe": "cpe:2.3:a:actionmailbox:actionmailbox:7.2.3.1:*:*:*:*:*:*:*",
+      "purl": "pkg:gem/actionmailbox@7.2.3.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "ruby-gemfile-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "ruby"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "gem"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ruby-lang:actionmailbox:7.2.3.1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ruby_lang:actionmailbox:7.2.3.1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:ruby:actionmailbox:7.2.3.1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/var/www/ood/apps/sys/dashboard/Gemfile.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/aix-ppc64@0.25.12?package-id=fb0c9e94708d3377",
+      "type": "library",
+      "name": "@esbuild/aix-ppc64",
+      "version": "0.25.12",
+      "cpe": "cpe:2.3:a:\\@esbuild\\/aix-ppc64:\\@esbuild\\/aix-ppc64:0.25.12:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40esbuild/aix-ppc64@0.25.12",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-yarn-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/aix-ppc64:\\@esbuild\\/aix_ppc64:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/aix_ppc64:\\@esbuild\\/aix-ppc64:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/aix_ppc64:\\@esbuild\\/aix_ppc64:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/aix:\\@esbuild\\/aix-ppc64:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/aix:\\@esbuild\\/aix_ppc64:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/var/www/ood/apps/sys/dashboard/yarn.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/android-arm@0.25.12?package-id=4b7c02b81a8f4531",
+      "type": "library",
+      "name": "@esbuild/android-arm",
+      "version": "0.25.12",
+      "cpe": "cpe:2.3:a:\\@esbuild\\/android-arm:\\@esbuild\\/android-arm:0.25.12:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40esbuild/android-arm@0.25.12",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-yarn-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/android-arm:\\@esbuild\\/android_arm:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/android_arm:\\@esbuild\\/android-arm:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/android_arm:\\@esbuild\\/android_arm:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/android:\\@esbuild\\/android-arm:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/android:\\@esbuild\\/android_arm:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/var/www/ood/apps/sys/dashboard/yarn.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40esbuild/android-arm64@0.25.12?package-id=0682640420b9b6d3",
+      "type": "library",
+      "name": "@esbuild/android-arm64",
+      "version": "0.25.12",
+      "cpe": "cpe:2.3:a:\\@esbuild\\/android-arm64:\\@esbuild\\/android-arm64:0.25.12:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40esbuild/android-arm64@0.25.12",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-yarn-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/android-arm64:\\@esbuild\\/android_arm64:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/android_arm64:\\@esbuild\\/android-arm64:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/android_arm64:\\@esbuild\\/android_arm64:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/android:\\@esbuild\\/android-arm64:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@esbuild\\/android:\\@esbuild\\/android_arm64:0.25.12:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/var/www/ood/apps/sys/dashboard/yarn.lock"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:gem/rake@13.0.0?package-id=deadbeefcafe1234",
+      "type": "library",
+      "name": "rake",
+      "version": "13.0.0",
+      "cpe": "cpe:2.3:a:rake:rake:13.0.0:*:*:*:*:*:*:*",
+      "purl": "pkg:gem/rake@13.0.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "ruby-gemfile-cataloger"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:gem/actionmailbox@7.2.3.1?package-id=d74d5be93108b13f",
+      "dependsOn": [
+        "pkg:gem/actioncable@7.2.3.1?package-id=e5ac281ae36d5b5f"
+      ]
+    },
+    {
+      "ref": "pkg:gem/actioncable@7.2.3.1?package-id=e5ac281ae36d5b5f",
+      "dependsOn": [
+        "pkg:gem/abbrev@0.1.2?package-id=23a34da8027556ff"
+      ]
+    },
+    {
+      "ref": "pkg:golang/github.com/evanw/esbuild@v0.0.0-20251101233416-208f539945b1?package-id=e28d3f34d48f4a3d",
+      "dependsOn": [
+        "pkg:golang/golang.org/x/sys@v0.0.0-20220715151400-c0bba94af5f8?package-id=d335c66f9bd1eb93",
+        "pkg:golang/stdlib@1.23.12?package-id=ee2e6cc0a5ce5420"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40hotwired/turbo-rails@7.3.0?package-id=ae1e105a4383e840",
+      "dependsOn": [
+        "pkg:npm/%40hotwired/turbo@7.3.0?package-id=3d07d0d59937c341",
+        "pkg:npm/%40rails/actioncable@7.2.301?package-id=cc804377bf78b2e0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40types/jquery@3.5.34?package-id=2a551e0389cb8214",
+      "dependsOn": [
+        "pkg:npm/%40types/sizzle@2.3.10?package-id=6910ecfebb0e8866"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40uppy/companion-client@4.5.2?package-id=8b5da8d567447f6a",
+      "dependsOn": [
+        "pkg:npm/%40uppy/utils@6.2.2?package-id=b84623010d4b6e71",
+        "pkg:npm/namespace-emitter@2.0.1?package-id=ea85f6d0914f3cab",
+        "pkg:npm/p-retry@6.2.1?package-id=9331233799e1cb60"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40uppy/core@4.5.3?package-id=c9437b37b88f239c",
+      "dependsOn": [
+        "pkg:npm/%40transloadit/prettier-bytes@0.3.5?package-id=f82a4d9823e77335",
+        "pkg:npm/%40uppy/store-default@4.3.2?package-id=e7193f80fe983df6",
+        "pkg:npm/%40uppy/utils@6.2.2?package-id=b84623010d4b6e71",
+        "pkg:npm/lodash@4.18.1?package-id=71dcac2e446eaa9e",
+        "pkg:npm/mime-match@1.0.2?package-id=9f7bb639eb1f774a",
+        "pkg:npm/namespace-emitter@2.0.1?package-id=ea85f6d0914f3cab",
+        "pkg:npm/nanoid@5.1.9?package-id=db21bb454ba10311",
+        "pkg:npm/preact@10.29.1?package-id=5cf011de2e9525dd"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40uppy/dashboard@4.4.3?package-id=412c09f9176a9bbe",
+      "dependsOn": [
+        "pkg:npm/%40transloadit/prettier-bytes@0.3.5?package-id=f82a4d9823e77335",
+        "pkg:npm/%40uppy/informer@4.3.2?package-id=1d7e3b31efda908d",
+        "pkg:npm/%40uppy/provider-views@4.5.3?package-id=ea1a1ff91c6e60be",
+        "pkg:npm/%40uppy/status-bar@4.2.3?package-id=98739b4d20d06d22",
+        "pkg:npm/%40uppy/thumbnail-generator@4.2.3?package-id=8868fcff4767ce32",
+        "pkg:npm/%40uppy/utils@6.2.2?package-id=b84623010d4b6e71",
+        "pkg:npm/classnames@2.5.1?package-id=78650a0ead31e800",
+        "pkg:npm/lodash@4.18.1?package-id=71dcac2e446eaa9e",
+        "pkg:npm/nanoid@5.1.9?package-id=db21bb454ba10311",
+        "pkg:npm/preact@10.29.1?package-id=5cf011de2e9525dd",
+        "pkg:npm/shallow-equal@3.1.0?package-id=1fa6fc7ab409c734"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40uppy/informer@4.3.2?package-id=1d7e3b31efda908d",
+      "dependsOn": [
+        "pkg:npm/%40uppy/utils@6.2.2?package-id=b84623010d4b6e71",
+        "pkg:npm/preact@10.29.1?package-id=5cf011de2e9525dd"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40uppy/provider-views@4.5.3?package-id=ea1a1ff91c6e60be",
+      "dependsOn": [
+        "pkg:npm/%40uppy/utils@6.2.2?package-id=b84623010d4b6e71",
+        "pkg:npm/classnames@2.5.1?package-id=78650a0ead31e800",
+        "pkg:npm/nanoid@5.1.9?package-id=db21bb454ba10311",
+        "pkg:npm/p-queue@8.1.1?package-id=cdbe74b5406bef33",
+        "pkg:npm/preact@10.29.1?package-id=5cf011de2e9525dd"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40uppy/status-bar@4.2.3?package-id=98739b4d20d06d22",
+      "dependsOn": [
+        "pkg:npm/%40transloadit/prettier-bytes@0.3.5?package-id=f82a4d9823e77335",
+        "pkg:npm/%40uppy/utils@6.2.2?package-id=b84623010d4b6e71",
+        "pkg:npm/classnames@2.5.1?package-id=78650a0ead31e800",
+        "pkg:npm/preact@10.29.1?package-id=5cf011de2e9525dd"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40uppy/thumbnail-generator@4.2.3?package-id=8868fcff4767ce32",
+      "dependsOn": [
+        "pkg:npm/%40uppy/utils@6.2.2?package-id=b84623010d4b6e71",
+        "pkg:npm/exifr@7.1.3?package-id=d5e1dcdbd95f7951"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40uppy/utils@6.2.2?package-id=b84623010d4b6e71",
+      "dependsOn": [
+        "pkg:npm/lodash@4.18.1?package-id=71dcac2e446eaa9e",
+        "pkg:npm/preact@10.29.1?package-id=5cf011de2e9525dd"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40uppy/xhr-upload@4.4.2?package-id=e462aa7d34ab3bd7",
+      "dependsOn": [
+        "pkg:npm/%40uppy/companion-client@4.5.2?package-id=8b5da8d567447f6a",
+        "pkg:npm/%40uppy/utils@6.2.2?package-id=b84623010d4b6e71"
+      ]
+    },
+    {
+      "ref": "pkg:npm/accepts@2.0.0?package-id=abea0c2b366fd862",
+      "dependsOn": [
+        "pkg:npm/mime-types@3.0.2?package-id=2366f6d44f663a41",
+        "pkg:npm/negotiator@1.0.0?package-id=f706820bb96d2ffb"
+      ]
+    },
+    {
+      "ref": "pkg:npm/anymatch@3.1.3?package-id=2abf345c7856fb1c",
+      "dependsOn": [
+        "pkg:npm/normalize-path@3.0.0?package-id=19c87a50d7163971",
+        "pkg:npm/picomatch@2.3.2?package-id=0b2c5082c3bbaeb7"
+      ]
+    },
+    {
+      "ref": "pkg:npm/body-parser@2.2.2?package-id=93fa336fb15fa510",
+      "dependsOn": [
+        "pkg:npm/bytes@3.1.2?package-id=f8a584ad5f9b20f3",
+        "pkg:npm/content-type@1.0.5?package-id=4ee4bc184b4eb318",
+        "pkg:npm/debug@4.4.3?package-id=76db7494e2f31fb1",
+        "pkg:npm/http-errors@2.0.1?package-id=4343f84bc110d887",
+        "pkg:npm/iconv-lite@0.7.2?package-id=c3b5df67439d56a7",
+        "pkg:npm/on-finished@2.4.1?package-id=fcf6fdf0e1afccbb",
+        "pkg:npm/qs@6.15.1?package-id=47b47cb7c59a6440",
+        "pkg:npm/raw-body@3.0.2?package-id=f419d959968d3b7e",
+        "pkg:npm/type-is@2.0.1?package-id=b4b2a3d0ff16b6f9"
+      ]
+    },
+    {
+      "ref": "pkg:npm/brace-expansion@5.0.5?package-id=d1d0e7db80bb191b",
+      "dependsOn": [
+        "pkg:npm/balanced-match@4.0.4?package-id=0779eb4c93653e74"
+      ]
+    },
+    {
+      "ref": "pkg:npm/braces@3.0.3?package-id=83dd272ca93f79ae",
+      "dependsOn": [
+        "pkg:npm/fill-range@7.1.1?package-id=8faad10f51328b24"
+      ]
+    },
+    {
+      "ref": "pkg:npm/call-bind-apply-helpers@1.0.2?package-id=a3239cd4a8a2ba38",
+      "dependsOn": [
+        "pkg:npm/es-errors@1.3.0?package-id=967379a607be5a26",
+        "pkg:npm/function-bind@1.1.2?package-id=56a67251d0fae6f2"
+      ]
+    },
+    {
+      "ref": "pkg:npm/call-bound@1.0.4?package-id=4ec647fdcc57088f",
+      "dependsOn": [
+        "pkg:npm/call-bind-apply-helpers@1.0.2?package-id=a3239cd4a8a2ba38",
+        "pkg:npm/get-intrinsic@1.3.0?package-id=3d67429cec61d75c"
+      ]
+    },
+    {
+      "ref": "pkg:npm/chokidar@3.6.0?package-id=4e1fd1c4c17b49f6",
+      "dependsOn": [
+        "pkg:npm/anymatch@3.1.3?package-id=2abf345c7856fb1c",
+        "pkg:npm/braces@3.0.3?package-id=83dd272ca93f79ae",
+        "pkg:npm/fsevents@2.3.3?package-id=d72d887d46d6836d",
+        "pkg:npm/glob-parent@5.1.2?package-id=fa7393e43a97d1fd",
+        "pkg:npm/is-binary-path@2.1.0?package-id=32c8dd80eb02a9b7",
+        "pkg:npm/is-glob@4.0.3?package-id=2df31dc85aa8eb2a",
+        "pkg:npm/normalize-path@3.0.0?package-id=19c87a50d7163971",
+        "pkg:npm/readdirp@3.6.0?package-id=223db3fff81a8b25"
+      ]
+    },
+    {
+      "ref": "pkg:npm/clipboard@2.0.11?package-id=e3dd044d2d2b4716",
+      "dependsOn": [
+        "pkg:npm/good-listener@1.2.2?package-id=fc6c6b2c34f6254f",
+        "pkg:npm/select@1.1.2?package-id=5f75dc6d60a52571",
+        "pkg:npm/tiny-emitter@2.1.0?package-id=d766dd17df4a78cd"
+      ]
+    },
+    {
+      "ref": "pkg:npm/csrf@3.1.0?package-id=e44b83258233e858",
+      "dependsOn": [
+        "pkg:npm/rndm@1.2.0?package-id=69e783ceb1a8e63c",
+        "pkg:npm/tsscmp@1.0.6?package-id=d498300957d57ce7",
+        "pkg:npm/uid-safe@2.1.5?package-id=3443253e75c6549e"
+      ]
+    },
+    {
+      "ref": "pkg:npm/datatables.net-bs5@2.3.7?package-id=9bf94455b480b79c",
+      "dependsOn": [
+        "pkg:npm/datatables.net@2.3.7?package-id=74575458b81264a6",
+        "pkg:npm/jquery@3.7.1?package-id=74d4af1323820d4f"
+      ]
+    },
+    {
+      "ref": "pkg:npm/datatables.net-bs@2.3.7?package-id=5efaf9bc07279d20",
+      "dependsOn": [
+        "pkg:npm/datatables.net@2.3.7?package-id=74575458b81264a6",
+        "pkg:npm/jquery@3.7.1?package-id=74d4af1323820d4f"
+      ]
+    },
+    {
+      "ref": "pkg:npm/datatables.net-plugins@2.3.6?package-id=d79e01c1a29958c6",
+      "dependsOn": [
+        "pkg:npm/%40types/jquery@3.5.34?package-id=2a551e0389cb8214",
+        "pkg:npm/datatables.net@2.3.7?package-id=74575458b81264a6"
+      ]
+    },
+    {
+      "ref": "pkg:npm/datatables.net-select-bs5@3.1.3?package-id=7ac5e4939644f0c4",
+      "dependsOn": [
+        "pkg:npm/datatables.net-bs5@2.3.7?package-id=9bf94455b480b79c",
+        "pkg:npm/datatables.net-select@3.1.3?package-id=4e850349e30cbc76",
+        "pkg:npm/jquery@3.7.1?package-id=74d4af1323820d4f"
+      ]
+    },
+    {
+      "ref": "pkg:npm/datatables.net-select@3.1.3?package-id=4e850349e30cbc76",
+      "dependsOn": [
+        "pkg:npm/datatables.net@2.3.7?package-id=74575458b81264a6",
+        "pkg:npm/jquery@3.7.1?package-id=74d4af1323820d4f"
+      ]
+    },
+    {
+      "ref": "pkg:npm/datatables.net@2.3.7?package-id=74575458b81264a6",
+      "dependsOn": [
+        "pkg:npm/jquery@3.7.1?package-id=74d4af1323820d4f"
+      ]
+    },
+    {
+      "ref": "pkg:npm/debug@4.4.3?package-id=76db7494e2f31fb1",
+      "dependsOn": [
+        "pkg:npm/ms@2.1.1?package-id=0df86291261dcfe2"
+      ]
+    },
+    {
+      "ref": "pkg:npm/dunder-proto@1.0.1?package-id=e8418cc33fb00692",
+      "dependsOn": [
+        "pkg:npm/call-bind-apply-helpers@1.0.2?package-id=a3239cd4a8a2ba38",
+        "pkg:npm/es-errors@1.3.0?package-id=967379a607be5a26",
+        "pkg:npm/gopd@1.2.0?package-id=6ec5c261b0abdc26"
+      ]
+    },
+    {
+      "ref": "pkg:npm/es-object-atoms@1.1.1?package-id=3e27bcbf51c1fd7c",
+      "dependsOn": [
+        "pkg:npm/es-errors@1.3.0?package-id=967379a607be5a26"
+      ]
+    },
+    {
+      "ref": "pkg:npm/esbuild@0.25.12?package-id=9096448a61a9fefa",
+      "dependsOn": [
+        "pkg:npm/%40esbuild/aix-ppc64@0.25.12?package-id=fb0c9e94708d3377",
+        "pkg:npm/%40esbuild/android-arm64@0.25.12?package-id=0682640420b9b6d3",
+        "pkg:npm/%40esbuild/android-arm@0.25.12?package-id=4b7c02b81a8f4531",
+        "pkg:npm/%40esbuild/android-x64@0.25.12?package-id=c5a5316e079e6c3d",
+        "pkg:npm/%40esbuild/darwin-arm64@0.25.12?package-id=2ebf98c8cd501b76",
+        "pkg:npm/%40esbuild/darwin-x64@0.25.12?package-id=84eefd54a4be97fa",
+        "pkg:npm/%40esbuild/freebsd-arm64@0.25.12?package-id=6bb02932e6d0dc7c",
+        "pkg:npm/%40esbuild/freebsd-x64@0.25.12?package-id=cc6c8651b4b88488",
+        "pkg:npm/%40esbuild/linux-arm64@0.25.12?package-id=457ef9df816c756a",
+        "pkg:npm/%40esbuild/linux-arm@0.25.12?package-id=506039c0596ebdea",
+        "pkg:npm/%40esbuild/linux-ia32@0.25.12?package-id=fcebbb974c9a91bd",
+        "pkg:npm/%40esbuild/linux-loong64@0.25.12?package-id=75ac0793c01c78e6",
+        "pkg:npm/%40esbuild/linux-mips64el@0.25.12?package-id=34d8a22050518270",
+        "pkg:npm/%40esbuild/linux-ppc64@0.25.12?package-id=59783e68da539b0a",
+        "pkg:npm/%40esbuild/linux-riscv64@0.25.12?package-id=d5df53420cc84bf2",
+        "pkg:npm/%40esbuild/linux-s390x@0.25.12?package-id=18c2d8a19003f9ec",
+        "pkg:npm/%40esbuild/linux-x64@0.25.12?package-id=bad6f004028711eb",
+        "pkg:npm/%40esbuild/netbsd-arm64@0.25.12?package-id=a50b319aaf4ec9ac",
+        "pkg:npm/%40esbuild/netbsd-x64@0.25.12?package-id=93c4a5cf1b680952",
+        "pkg:npm/%40esbuild/openbsd-arm64@0.25.12?package-id=1fa128cbc59522af",
+        "pkg:npm/%40esbuild/openbsd-x64@0.25.12?package-id=2820c1ca3a6264df",
+        "pkg:npm/%40esbuild/openharmony-arm64@0.25.12?package-id=c041a63c3d8d490b",
+        "pkg:npm/%40esbuild/sunos-x64@0.25.12?package-id=e59bb90b6614ae79",
+        "pkg:npm/%40esbuild/win32-arm64@0.25.12?package-id=6afae7839b5f1c5b",
+        "pkg:npm/%40esbuild/win32-ia32@0.25.12?package-id=fbaa904c648aa65e",
+        "pkg:npm/%40esbuild/win32-x64@0.25.12?package-id=12eff606c2bcc8d7"
+      ]
+    },
+    {
+      "ref": "pkg:npm/express@5.2.1?package-id=92426d1682371a8d",
+      "dependsOn": [
+        "pkg:npm/accepts@2.0.0?package-id=abea0c2b366fd862",
+        "pkg:npm/body-parser@2.2.2?package-id=93fa336fb15fa510",
+        "pkg:npm/content-disposition@1.1.0?package-id=0542b62683f73416",
+        "pkg:npm/content-type@1.0.5?package-id=4ee4bc184b4eb318",
+        "pkg:npm/cookie-signature@1.2.2?package-id=61736770cd7f9e58",
+        "pkg:npm/cookie@0.7.2?package-id=30615082cd1592a9",
+        "pkg:npm/debug@4.4.3?package-id=76db7494e2f31fb1",
+        "pkg:npm/depd@2.0.0?package-id=bae6b268fbf1e006",
+        "pkg:npm/encodeurl@2.0.0?package-id=ff29aa444769fbc0",
+        "pkg:npm/escape-html@1.0.3?package-id=9f40f9cf945a9135",
+        "pkg:npm/etag@1.8.1?package-id=49d7e357ce55141b",
+        "pkg:npm/finalhandler@2.1.1?package-id=63d8ebcefd65b27a",
+        "pkg:npm/fresh@2.0.0?package-id=4a4f46e65f01f946",
+        "pkg:npm/http-errors@2.0.1?package-id=4343f84bc110d887",
+        "pkg:npm/merge-descriptors@2.0.0?package-id=c7b20820e7906c1b",
+        "pkg:npm/mime-types@3.0.2?package-id=2366f6d44f663a41",
+        "pkg:npm/on-finished@2.4.1?package-id=fcf6fdf0e1afccbb",
+        "pkg:npm/once@1.4.0?package-id=a311342dd8d67d69",
+        "pkg:npm/parseurl@1.3.3?package-id=2eadc68bc912b9da",
+        "pkg:npm/proxy-addr@2.0.7?package-id=c13183d3c525b0cb",
+        "pkg:npm/qs@6.15.1?package-id=47b47cb7c59a6440",
+        "pkg:npm/range-parser@1.2.1?package-id=c464bcb61075db19",
+        "pkg:npm/router@2.2.0?package-id=c6578c744c13abf9",
+        "pkg:npm/send@1.2.1?package-id=d77af699d701fa77",
+        "pkg:npm/serve-static@2.2.1?package-id=e58f6c52cbc978f8",
+        "pkg:npm/statuses@2.0.2?package-id=5afa4a958a057b24",
+        "pkg:npm/type-is@2.0.1?package-id=b4b2a3d0ff16b6f9",
+        "pkg:npm/vary@1.1.2?package-id=f1a2043675a0a9db"
+      ]
+    },
+    {
+      "ref": "pkg:npm/fill-range@7.1.1?package-id=8faad10f51328b24",
+      "dependsOn": [
+        "pkg:npm/to-regex-range@5.0.1?package-id=9e7fbf5af6b398b1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/finalhandler@2.1.1?package-id=63d8ebcefd65b27a",
+      "dependsOn": [
+        "pkg:npm/debug@4.4.3?package-id=76db7494e2f31fb1",
+        "pkg:npm/encodeurl@2.0.0?package-id=ff29aa444769fbc0",
+        "pkg:npm/escape-html@1.0.3?package-id=9f40f9cf945a9135",
+        "pkg:npm/on-finished@2.4.1?package-id=fcf6fdf0e1afccbb",
+        "pkg:npm/parseurl@1.3.3?package-id=2eadc68bc912b9da",
+        "pkg:npm/statuses@2.0.2?package-id=5afa4a958a057b24"
+      ]
+    },
+    {
+      "ref": "pkg:npm/get-intrinsic@1.3.0?package-id=3d67429cec61d75c",
+      "dependsOn": [
+        "pkg:npm/call-bind-apply-helpers@1.0.2?package-id=a3239cd4a8a2ba38",
+        "pkg:npm/es-define-property@1.0.1?package-id=f8eab2d36b4394bf",
+        "pkg:npm/es-errors@1.3.0?package-id=967379a607be5a26",
+        "pkg:npm/es-object-atoms@1.1.1?package-id=3e27bcbf51c1fd7c",
+        "pkg:npm/function-bind@1.1.2?package-id=56a67251d0fae6f2",
+        "pkg:npm/get-proto@1.0.1?package-id=d38cec452c7f1f6c",
+        "pkg:npm/gopd@1.2.0?package-id=6ec5c261b0abdc26",
+        "pkg:npm/has-symbols@1.1.0?package-id=9c74cf5bdaf0e04e",
+        "pkg:npm/hasown@2.0.2?package-id=3123cfb2eb386ec2",
+        "pkg:npm/math-intrinsics@1.1.0?package-id=b629c15e0ec6ac8d"
+      ]
+    },
+    {
+      "ref": "pkg:npm/get-proto@1.0.1?package-id=d38cec452c7f1f6c",
+      "dependsOn": [
+        "pkg:npm/dunder-proto@1.0.1?package-id=e8418cc33fb00692",
+        "pkg:npm/es-object-atoms@1.1.1?package-id=3e27bcbf51c1fd7c"
+      ]
+    },
+    {
+      "ref": "pkg:npm/glob-parent@5.1.2?package-id=fa7393e43a97d1fd",
+      "dependsOn": [
+        "pkg:npm/is-glob@4.0.3?package-id=2df31dc85aa8eb2a"
+      ]
+    },
+    {
+      "ref": "pkg:npm/glob@13.0.6?package-id=2174bec5cb53b895",
+      "dependsOn": [
+        "pkg:npm/minimatch@10.2.5?package-id=285f30f2b1eaee51",
+        "pkg:npm/minipass@7.1.3?package-id=f6f12ac42a77d90f",
+        "pkg:npm/path-scurry@2.0.2?package-id=38c63b16e505e0ff"
+      ]
+    },
+    {
+      "ref": "pkg:npm/good-listener@1.2.2?package-id=fc6c6b2c34f6254f",
+      "dependsOn": [
+        "pkg:npm/delegate@3.2.0?package-id=b5f8e4d826994df9"
+      ]
+    },
+    {
+      "ref": "pkg:npm/handlebars@4.7.9?package-id=dcf9c7c9352d6563",
+      "dependsOn": [
+        "pkg:npm/minimist@1.2.8?package-id=83a95e6aaa9ebd2a",
+        "pkg:npm/neo-async@2.6.2?package-id=5f13c1e3511b3b66",
+        "pkg:npm/source-map@0.6.1?package-id=a6ec36e7b134d450",
+        "pkg:npm/uglify-js@3.19.3?package-id=9c8393d5cafa25c2",
+        "pkg:npm/wordwrap@1.0.0?package-id=b7a233a65ce09d83"
+      ]
+    },
+    {
+      "ref": "pkg:npm/hasown@2.0.2?package-id=3123cfb2eb386ec2",
+      "dependsOn": [
+        "pkg:npm/function-bind@1.1.2?package-id=56a67251d0fae6f2"
+      ]
+    },
+    {
+      "ref": "pkg:npm/hbs@4.2.1?package-id=4428da92c7acf546",
+      "dependsOn": [
+        "pkg:npm/handlebars@4.7.9?package-id=dcf9c7c9352d6563",
+        "pkg:npm/walk@2.3.15?package-id=20de3e024dfc61ad"
+      ]
+    },
+    {
+      "ref": "pkg:npm/http-errors@2.0.1?package-id=4343f84bc110d887",
+      "dependsOn": [
+        "pkg:npm/depd@2.0.0?package-id=bae6b268fbf1e006",
+        "pkg:npm/inherits@2.0.3?package-id=465cfb9edf2756ed",
+        "pkg:npm/setprototypeof@1.2.0?package-id=1e30cf76e177c334",
+        "pkg:npm/statuses@2.0.2?package-id=5afa4a958a057b24",
+        "pkg:npm/toidentifier@1.0.1?package-id=577a6f96ed37de3c"
+      ]
+    },
+    {
+      "ref": "pkg:npm/iconv-lite@0.7.2?package-id=c3b5df67439d56a7",
+      "dependsOn": [
+        "pkg:npm/safer-buffer@2.1.2?package-id=d4ef6430d6a4308d"
+      ]
+    },
+    {
+      "ref": "pkg:npm/is-binary-path@2.1.0?package-id=32c8dd80eb02a9b7",
+      "dependsOn": [
+        "pkg:npm/binary-extensions@2.3.0?package-id=061b44dcace051fb"
+      ]
+    },
+    {
+      "ref": "pkg:npm/is-glob@4.0.3?package-id=2df31dc85aa8eb2a",
+      "dependsOn": [
+        "pkg:npm/is-extglob@2.1.1?package-id=771e3458fd630291"
+      ]
+    },
+    {
+      "ref": "pkg:npm/is-wsl@2.2.0?package-id=9b92b58e972527f8",
+      "dependsOn": [
+        "pkg:npm/is-docker@2.2.1?package-id=8b0a506e6acd6ec0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/js-yaml@4.1.1?package-id=fcb6bcd7251b839b",
+      "dependsOn": [
+        "pkg:npm/argparse@2.0.1?package-id=beff1b52ff7dcaaa"
+      ]
+    },
+    {
+      "ref": "pkg:npm/mime-match@1.0.2?package-id=9f7bb639eb1f774a",
+      "dependsOn": [
+        "pkg:npm/wildcard@1.1.2?package-id=80bd7061970ef234"
+      ]
+    },
+    {
+      "ref": "pkg:npm/mime-types@3.0.2?package-id=2366f6d44f663a41",
+      "dependsOn": [
+        "pkg:npm/mime-db@1.54.0?package-id=75b84393072e78fa"
+      ]
+    },
+    {
+      "ref": "pkg:npm/minimatch@10.2.5?package-id=285f30f2b1eaee51",
+      "dependsOn": [
+        "pkg:npm/brace-expansion@5.0.5?package-id=d1d0e7db80bb191b"
+      ]
+    },
+    {
+      "ref": "pkg:npm/node-notifier@8.0.2?package-id=77b7b94e99edb761",
+      "dependsOn": [
+        "pkg:npm/growly@1.3.0?package-id=862495b336b2c410",
+        "pkg:npm/is-wsl@2.2.0?package-id=9b92b58e972527f8",
+        "pkg:npm/semver@7.7.4?package-id=e294b144b5ab9fd5",
+        "pkg:npm/shellwords@0.1.1?package-id=75fd3254cc70f6dd",
+        "pkg:npm/uuid@8.3.2?package-id=76207f02b70b8518",
+        "pkg:npm/which@2.0.2?package-id=3311bb19e4ee5895"
+      ]
+    },
+    {
+      "ref": "pkg:npm/node-pty@1.1.0?package-id=dbf047fbb6186a0d",
+      "dependsOn": [
+        "pkg:npm/node-addon-api@7.1.1?package-id=c4f8b210acae6447"
+      ]
+    },
+    {
+      "ref": "pkg:npm/oboe@2.1.7?package-id=9d44673d1e7b3e1f",
+      "dependsOn": [
+        "pkg:npm/http-https@1.0.0?package-id=1256729dd35d46dc"
+      ]
+    },
+    {
+      "ref": "pkg:npm/on-finished@2.4.1?package-id=fcf6fdf0e1afccbb",
+      "dependsOn": [
+        "pkg:npm/ee-first@1.1.1?package-id=58694ad27b4fd734"
+      ]
+    },
+    {
+      "ref": "pkg:npm/once@1.4.0?package-id=a311342dd8d67d69",
+      "dependsOn": [
+        "pkg:npm/wrappy@1.0.2?package-id=6f735a6699bc1d56"
+      ]
+    },
+    {
+      "ref": "pkg:npm/p-queue@8.1.1?package-id=cdbe74b5406bef33",
+      "dependsOn": [
+        "pkg:npm/eventemitter3@5.0.4?package-id=cc20c180844e6d76",
+        "pkg:npm/p-timeout@6.1.4?package-id=eec5ba63efb4fe79"
+      ]
+    },
+    {
+      "ref": "pkg:npm/p-retry@6.2.1?package-id=9331233799e1cb60",
+      "dependsOn": [
+        "pkg:npm/%40types/retry@0.12.2?package-id=c5587c4ca63d564d",
+        "pkg:npm/is-network-error@1.3.1?package-id=4f6ec12816676b52",
+        "pkg:npm/retry@0.13.1?package-id=8d8e258e7abc6a38"
+      ]
+    },
+    {
+      "ref": "pkg:npm/path-scurry@2.0.2?package-id=38c63b16e505e0ff",
+      "dependsOn": [
+        "pkg:npm/lru-cache@11.3.5?package-id=318cf90abbd96ec0",
+        "pkg:npm/minipass@7.1.3?package-id=f6f12ac42a77d90f"
+      ]
+    },
+    {
+      "ref": "pkg:npm/proxy-addr@2.0.7?package-id=c13183d3c525b0cb",
+      "dependsOn": [
+        "pkg:npm/forwarded@0.2.0?package-id=25b5631cf5e35cc7",
+        "pkg:npm/ipaddr.js@1.9.1?package-id=dd3c838e2dad1895"
+      ]
+    },
+    {
+      "ref": "pkg:npm/qs@6.15.1?package-id=47b47cb7c59a6440",
+      "dependsOn": [
+        "pkg:npm/side-channel@1.1.0?package-id=c69a4d469652f038"
+      ]
+    },
+    {
+      "ref": "pkg:npm/raw-body@3.0.2?package-id=f419d959968d3b7e",
+      "dependsOn": [
+        "pkg:npm/bytes@3.1.2?package-id=f8a584ad5f9b20f3",
+        "pkg:npm/http-errors@2.0.1?package-id=4343f84bc110d887",
+        "pkg:npm/iconv-lite@0.7.2?package-id=c3b5df67439d56a7",
+        "pkg:npm/unpipe@1.0.0?package-id=bebede258e4947bd"
+      ]
+    },
+    {
+      "ref": "pkg:npm/readdirp@3.6.0?package-id=223db3fff81a8b25",
+      "dependsOn": [
+        "pkg:npm/picomatch@2.3.2?package-id=0b2c5082c3bbaeb7"
+      ]
+    },
+    {
+      "ref": "pkg:npm/router@2.2.0?package-id=c6578c744c13abf9",
+      "dependsOn": [
+        "pkg:npm/debug@4.4.3?package-id=76db7494e2f31fb1",
+        "pkg:npm/depd@2.0.0?package-id=bae6b268fbf1e006",
+        "pkg:npm/is-promise@4.0.0?package-id=75646ced4b9bccce",
+        "pkg:npm/parseurl@1.3.3?package-id=2eadc68bc912b9da",
+        "pkg:npm/path-to-regexp@8.4.2?package-id=c832447748b97cf9"
+      ]
+    },
+    {
+      "ref": "pkg:npm/sass@1.78.0?package-id=3565a64cea6cc1f2",
+      "dependsOn": [
+        "pkg:npm/chokidar@3.6.0?package-id=4e1fd1c4c17b49f6",
+        "pkg:npm/immutable@4.3.8?package-id=a62001132832d48c",
+        "pkg:npm/source-map-js@1.2.1?package-id=38dc9ec4bdbfa206"
+      ]
+    },
+    {
+      "ref": "pkg:npm/send@1.2.1?package-id=d77af699d701fa77",
+      "dependsOn": [
+        "pkg:npm/debug@4.4.3?package-id=76db7494e2f31fb1",
+        "pkg:npm/encodeurl@2.0.0?package-id=ff29aa444769fbc0",
+        "pkg:npm/escape-html@1.0.3?package-id=9f40f9cf945a9135",
+        "pkg:npm/etag@1.8.1?package-id=49d7e357ce55141b",
+        "pkg:npm/fresh@2.0.0?package-id=4a4f46e65f01f946",
+        "pkg:npm/http-errors@2.0.1?package-id=4343f84bc110d887",
+        "pkg:npm/mime-types@3.0.2?package-id=2366f6d44f663a41",
+        "pkg:npm/ms@2.1.1?package-id=0df86291261dcfe2",
+        "pkg:npm/on-finished@2.4.1?package-id=fcf6fdf0e1afccbb",
+        "pkg:npm/range-parser@1.2.1?package-id=c464bcb61075db19",
+        "pkg:npm/statuses@2.0.2?package-id=5afa4a958a057b24"
+      ]
+    },
+    {
+      "ref": "pkg:npm/serve-static@2.2.1?package-id=e58f6c52cbc978f8",
+      "dependsOn": [
+        "pkg:npm/encodeurl@2.0.0?package-id=ff29aa444769fbc0",
+        "pkg:npm/escape-html@1.0.3?package-id=9f40f9cf945a9135",
+        "pkg:npm/parseurl@1.3.3?package-id=2eadc68bc912b9da",
+        "pkg:npm/send@1.2.1?package-id=d77af699d701fa77"
+      ]
+    },
+    {
+      "ref": "pkg:npm/side-channel-list@1.0.1?package-id=ce15d1601bfac5a0",
+      "dependsOn": [
+        "pkg:npm/es-errors@1.3.0?package-id=967379a607be5a26",
+        "pkg:npm/object-inspect@1.13.4?package-id=7f814452844d9b55"
+      ]
+    },
+    {
+      "ref": "pkg:npm/side-channel-map@1.0.1?package-id=1f75b1389031c62d",
+      "dependsOn": [
+        "pkg:npm/call-bound@1.0.4?package-id=4ec647fdcc57088f",
+        "pkg:npm/es-errors@1.3.0?package-id=967379a607be5a26",
+        "pkg:npm/get-intrinsic@1.3.0?package-id=3d67429cec61d75c",
+        "pkg:npm/object-inspect@1.13.4?package-id=7f814452844d9b55"
+      ]
+    },
+    {
+      "ref": "pkg:npm/side-channel-weakmap@1.0.2?package-id=550f0b7653e060d1",
+      "dependsOn": [
+        "pkg:npm/call-bound@1.0.4?package-id=4ec647fdcc57088f",
+        "pkg:npm/es-errors@1.3.0?package-id=967379a607be5a26",
+        "pkg:npm/get-intrinsic@1.3.0?package-id=3d67429cec61d75c",
+        "pkg:npm/object-inspect@1.13.4?package-id=7f814452844d9b55",
+        "pkg:npm/side-channel-map@1.0.1?package-id=1f75b1389031c62d"
+      ]
+    },
+    {
+      "ref": "pkg:npm/side-channel@1.1.0?package-id=c69a4d469652f038",
+      "dependsOn": [
+        "pkg:npm/es-errors@1.3.0?package-id=967379a607be5a26",
+        "pkg:npm/object-inspect@1.13.4?package-id=7f814452844d9b55",
+        "pkg:npm/side-channel-list@1.0.1?package-id=ce15d1601bfac5a0",
+        "pkg:npm/side-channel-map@1.0.1?package-id=1f75b1389031c62d",
+        "pkg:npm/side-channel-weakmap@1.0.2?package-id=550f0b7653e060d1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/to-regex-range@5.0.1?package-id=9e7fbf5af6b398b1",
+      "dependsOn": [
+        "pkg:npm/is-number@7.0.0?package-id=ebdcab2a767a43c5"
+      ]
+    },
+    {
+      "ref": "pkg:npm/type-is@2.0.1?package-id=b4b2a3d0ff16b6f9",
+      "dependsOn": [
+        "pkg:npm/content-type@1.0.5?package-id=4ee4bc184b4eb318",
+        "pkg:npm/media-typer@1.1.0?package-id=4573563b4be9b373",
+        "pkg:npm/mime-types@3.0.2?package-id=2366f6d44f663a41"
+      ]
+    },
+    {
+      "ref": "pkg:npm/uid-safe@2.1.5?package-id=3443253e75c6549e",
+      "dependsOn": [
+        "pkg:npm/random-bytes@1.0.0?package-id=f846381ce7af95ad"
+      ]
+    },
+    {
+      "ref": "pkg:npm/walk@2.3.15?package-id=20de3e024dfc61ad",
+      "dependsOn": [
+        "pkg:npm/foreachasync@3.0.0?package-id=4104f44de0a8b48a"
+      ]
+    },
+    {
+      "ref": "pkg:npm/which@2.0.2?package-id=3311bb19e4ee5895",
+      "dependsOn": [
+        "pkg:npm/isexe@2.0.0?package-id=58ced473cdb65866"
+      ]
+    },
+    {
+      "ref": "pkg:gem/actioncable@7.2.3.1?package-id=e5ac281ae36d5b5f",
+      "dependsOn": [
+        "pkg:gem/rake@13.0.0?package-id=deadbeefcafe1234"
+      ]
+    }
+  ]
+}

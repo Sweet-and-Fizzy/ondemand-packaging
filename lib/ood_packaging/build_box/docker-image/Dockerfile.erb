@@ -19,10 +19,12 @@ RUN dnf config-manager --set-enabled crb && dnf clean all && rm -rf /var/cache/d
 RUN dnf module enable -y ruby:<%= ruby_version %> nodejs:<%= nodejs_version %> && dnf clean all && rm -rf /var/cache/dnf/*
 <% end -%>
 RUN dnf install -y --allowerasing systemd sudo which wget \
-    <%= ruby_package %> <%= nodejs_package %> \
+    <%= ruby_package %> <%= nodejs_package %> npm ruby-devel libicu \
     gcc-c++ gcc make patch shadow-utils gnupg2 \
     rpm-build rpmdevtools rpm-sign <%= dist =~ /^el/ ? 'scl-utils-build' : '' %> && \
     dnf clean all && rm -rf /var/cache/dnf/*
+RUN gem install --no-document cyclonedx-ruby -v <%= cyclonedx_ruby_gem_version %>
+RUN npm install -g @cyclonedx/cyclonedx-npm@<%= cyclonedx_npm_package_version %>
 <% elsif dist =~ /^ubuntu|debian/ -%>
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt update -y && apt upgrade -y && \
@@ -32,11 +34,22 @@ RUN apt update -y && apt install -y locales && \
     apt clean all -y
 RUN apt update -y && apt install -y apt-transport-https ca-certificates \
     init debhelper devscripts dh-make build-essential apt-cudf lintian equivs \
-    sudo rake wget curl ruby bundler && \
+    sudo rake wget curl ruby ruby-dev bundler libicu-dev && \
     apt clean all -y
 RUN curl -s https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor > /usr/share/keyrings/nodesource.gpg
 RUN echo "deb [signed-by=/usr/share/keyrings/nodesource.gpg] https://deb.nodesource.com/node_<%= nodejs_version %>.x nodistro main" > /etc/apt/sources.list.d/nodesource.list
 <% end -%>
 RUN ln -s /dev/null /etc/systemd/system/proc-sys-fs-binfmt_misc.automount
+RUN curl -sSfL https://raw.githubusercontent.com/anchore/syft/v<%= syft_version %>/install.sh | \
+    sh -s -- -b /usr/local/bin v<%= syft_version %>
+RUN case "$ARCH" in \
+      x86_64) CYCLONEDX_CLI_ARCH=x64 ; CYCLONEDX_CLI_SHA256=<%= cyclonedx_cli_sha256['x64'] %> ;; \
+      aarch64) CYCLONEDX_CLI_ARCH=arm64 ; CYCLONEDX_CLI_SHA256=<%= cyclonedx_cli_sha256['arm64'] %> ;; \
+      *) echo "unsupported arch for cyclonedx-cli: $ARCH" && exit 1 ;; \
+    esac && \
+    curl -sSfL -o /usr/local/bin/cyclonedx-cli \
+      https://github.com/CycloneDX/cyclonedx-cli/releases/download/v<%= cyclonedx_cli_version %>/cyclonedx-linux-$CYCLONEDX_CLI_ARCH && \
+    echo "$CYCLONEDX_CLI_SHA256  /usr/local/bin/cyclonedx-cli" | sha256sum -c - && \
+    chmod +x /usr/local/bin/cyclonedx-cli
 COPY . /build
 RUN /bin/bash /build/install.sh
