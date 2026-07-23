@@ -530,22 +530,173 @@ describe OodPackaging::Sbom do
     end
   end
 
-  # Belt-and-suspenders: runs the REAL full pipeline (real rpm/cyclonedx-ruby/cyclonedx-npm/
-  # syft/cyclonedx-cli binaries, real rpmbuild-produced siblings) end-to-end. Gated behind
-  # an explicit opt-in env var AND tool presence so `bundle exec rspec` stays hermetic and
-  # fast by default -- this block must skip cleanly, not fail, when unset/tools missing.
+  # Belt-and-suspenders: runs the REAL full pipeline (real rpm/rpm2archive/cyclonedx-ruby/
+  # syft/cyclonedx-cli/gpg binaries, real rpmbuild-produced siblings) end-to-end, including
+  # a real GPG sign + real bin/verify-sbom round trip and its adversarial battery. Gated
+  # behind an explicit opt-in env var AND tool presence so `bundle exec rspec` stays
+  # hermetic and fast by default -- this block must skip cleanly, not fail, when
+  # unset/tools missing. This is the committed form of the review harness that first
+  # exercised the signing/verification path against real bytes and a real key; run it in
+  # the SBOM-enabled buildbox image (which carries all the tools) via SBOM_INTEGRATION=1.
   describe 'full real-tool pipeline', :integration do
+    # cyclonedx-npm is NOT required here: the minimal payload carries a Gemfile.lock but no
+    # npm evidence, so the gem+syft path exercises generate! without needing an npm scan.
+    def required_tools
+      ['rpm', 'rpmbuild', 'rpm2archive', 'cyclonedx-ruby', 'syft', 'cyclonedx-cli', 'gpg']
+    end
+
+    def key_name
+      'OOD SBOM Integration Test Key'
+    end
+
+    let(:int_out) { File.join(tmp, 'int-output') }
+    let(:gnupghome) { File.join(tmp, 'gnupg') }
+    let(:int_build) do
+      b = Object.new
+      out = int_out
+      b.define_singleton_method(:output_dir) { out }
+      b.define_singleton_method(:rpms) { Dir.glob(File.join(out, '*.rpm')) }
+      b
+    end
+    let(:int_sbom) { described_class.new(build: int_build) }
+
+    # Generated once in before; a memoized let over a side-effecting key-gen would run at
+    # an unpredictable point, so the fingerprint is threaded through a reader instead.
+    attr_reader :fingerprint
+
     before do
       skip 'set SBOM_INTEGRATION=1 to run the full real-tool integration pipeline' unless ENV['SBOM_INTEGRATION']
 
-      required_tools = ['rpm', 'rpm2archive', 'cyclonedx-ruby', 'cyclonedx-npm', 'syft', 'cyclonedx-cli']
       missing = required_tools.reject { |tool| system("which #{tool} > /dev/null 2>&1") }
       skip "missing required tools for integration run: #{missing.join(', ')}" unless missing.empty?
+
+      FileUtils.mkdir_p(int_out)
+      FileUtils.mkdir_p(gnupghome)
+      FileUtils.chmod(0o700, gnupghome)
+      @fingerprint = generate_test_key!
+      # generate! signs via gpg_passphrase (an empty file) and pins to our fresh key.
+      FileUtils.mkdir_p('/ondemand-packaging')
+      File.write('/ondemand-packaging/.gpgpass', '')
+      ENV['GPG_NAME'] = key_name
+      ENV['OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT'] = fingerprint
     end
 
-    it 'generates a schema-valid, real sibling-inclusive sbom from a real built rpm set' do
-      skip 'integration pipeline requires a real built ondemand rpm set in output_dir; ' \
-           'not available in this fixture-driven spec run'
+    after do
+      ENV.delete('GPG_NAME')
+      ENV.delete('OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT')
+      ENV.delete('GNUPGHOME')
+    end
+
+    it 'signs a real generated SBOM and verify-sbom passes it, fails a tamper, ' \
+       'and fails closed when unpinned' do
+      build_rpm!('ondemand', '4.2.0', payload: true)
+      build_rpm!('ondemand-ruby', '4.2.0')
+      build_rpm!('ondemand-nginx', '1.28.0')
+
+      path = int_sbom.generate!(sign: true)
+      expect(File).to exist(path)
+      expect(File).to exist("#{path}.asc")
+      doc = JSON.parse(File.read(path))
+      expect(doc.dig('metadata', 'component', 'name')).to eq('ondemand')
+      names = (doc['components'] || []).map { |c| c['name'] }
+      expect(names).to include('ondemand-ruby', 'ondemand-nginx', 'rake')
+
+      # Valid signed SBOM, pinned to our key: passes.
+      code, = verify_sbom(path, '--fingerprint', fingerprint)
+      expect(code).to eq(0)
+
+      # Tamper a shipped rpm: hash mismatch -> fail.
+      ruby_rpm = Dir.glob(File.join(int_out, 'ondemand-ruby-*.rpm')).first
+      saved = File.binread(ruby_rpm)
+      File.binwrite(ruby_rpm, "#{saved}x")
+      code, = verify_sbom(path, '--fingerprint', fingerprint)
+      expect(code).not_to eq(0)
+      File.binwrite(ruby_rpm, saved)
+
+      # Unpinned (no --fingerprint, env pin cleared): fail closed.
+      code, out = verify_sbom(path, clear_pin: true)
+      expect(code).not_to eq(0)
+      expect(out).to match(/no expected GPG fingerprint pinned/)
+
+      # Unpinned WITH the explicit escape hatch: passes with a warning.
+      code, out = verify_sbom(path, '--allow-unpinned', clear_pin: true)
+      expect(code).to eq(0)
+      expect(out).to match(/signer identity is not checked/)
+    end
+
+    def generate_test_key!
+      ENV['GNUPGHOME'] = gnupghome
+      params = File.join(tmp, 'keyparams')
+      File.write(params, <<~PARAMS)
+        %no-protection
+        Key-Type: RSA
+        Key-Length: 3072
+        Name-Real: #{key_name}
+        Expire-Date: 0
+        %commit
+      PARAMS
+      system("gpg --batch --generate-key #{Shellwords.escape(params)} > /dev/null 2>&1") ||
+        raise('integration: gpg key generation failed')
+      colons = `gpg --with-colons --fingerprint #{Shellwords.escape(key_name)} 2>/dev/null`
+      colons.lines.find { |l| l.start_with?('fpr:') }.split(':')[9]
+    end
+
+    # Build a real rpm; with payload:true the subject carries a Gemfile.lock so the
+    # gem/syft extraction path runs for real.
+    # rubocop:disable Style/FormatStringToken -- %{buildroot} is an rpm spec macro, not a Ruby token
+    def build_rpm!(name, version, payload: false)
+      root = File.join(tmp, "build-#{name}")
+      FileUtils.mkdir_p(File.join(root, 'app'))
+      if payload
+        File.write(File.join(root, 'app', 'Gemfile.lock'), <<~LOCK)
+          GEM
+            remote: https://rubygems.org/
+            specs:
+              rake (13.0.6)
+
+          PLATFORMS
+            ruby
+
+          DEPENDENCIES
+            rake
+        LOCK
+      else
+        File.write(File.join(root, 'app', 'marker'), 'placeholder')
+      end
+      requires = name == 'ondemand' ? "Requires: ondemand-ruby = #{version}\nRequires: ondemand-nginx = 1.28.0" : ''
+      spec = File.join(tmp, "#{name}.spec")
+      File.write(spec, <<~SPEC)
+        Name: #{name}
+        Version: #{version}
+        Release: 1.el9
+        Summary: integration #{name}
+        License: MIT
+        BuildArch: x86_64
+        #{requires}
+        %description
+        integration package #{name}
+        %install
+        mkdir -p %{buildroot}/opt/#{name}
+        cp -r #{root}/app/* %{buildroot}/opt/#{name}/
+        %files
+        /opt/#{name}/*
+        %changelog
+      SPEC
+      topdir = File.join(tmp, 'rpmbuild')
+      system("rpmbuild -bb --define '_topdir #{topdir}' #{Shellwords.escape(spec)} > /dev/null 2>&1") ||
+        raise("integration: rpmbuild failed for #{name}")
+      built = Dir.glob(File.join(topdir, 'RPMS', 'x86_64', "#{name}-#{version}-1.el9.x86_64.rpm")).first
+      FileUtils.cp(built, int_out)
+    end
+    # rubocop:enable Style/FormatStringToken
+
+    # Run bin/verify-sbom as a subprocess. clear_pin unsets the env pin in the child so
+    # the "unpinned" cases are genuinely unpinned (the child would otherwise inherit it).
+    def verify_sbom(*args, clear_pin: false)
+      bin = File.expand_path('../../bin/verify-sbom', __dir__)
+      env = clear_pin ? { 'OOD_PACKAGING_EXPECTED_GPG_FINGERPRINT' => nil } : {}
+      out = IO.popen(env, ['ruby', bin, *args], err: [:child, :out], &:read)
+      [$CHILD_STATUS.exitstatus, out]
     end
   end
 end
